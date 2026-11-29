@@ -374,6 +374,12 @@
    "Strong this year: +126% vs S&P 500 +13%"
   ]
  },
+ "COO": {
+  "company": "The Cooper Companies, Inc.",
+  "event_date": "2026-12-02",
+  "generated": "2026-11-29 19:15 UTC",
+  "notes": []
+ },
  "COR": {
   "company": "Cencora Inc",
   "event_date": "2026-11-04",
@@ -387,7 +393,7 @@
  "CPRT": {
   "company": "Copart Inc.",
   "event_date": "2026-12-01",
-  "generated": "2026-11-28 02:05 UTC",
+  "generated": "2026-11-29 19:15 UTC",
   "notes": []
  },
  "CRL": {
@@ -550,6 +556,12 @@
   "company": "Fair Isaac Corp",
   "event_date": "2026-11-04",
   "generated": "2026-11-04 00:12 UTC"
+ },
+ "FIVE": {
+  "company": "Five Below Inc",
+  "event_date": "2026-12-02",
+  "generated": "2026-11-29 19:15 UTC",
+  "notes": []
  },
  "FLGT": {
   "company": "Fulgent Genetics, Inc.",
@@ -1134,6 +1146,12 @@
   "company": "Koninklijke Philips N.V.",
   "event_date": "2026-11-03",
   "generated": "2026-11-03 00:29 UTC"
+ },
+ "PHR": {
+  "company": "Phreesia Inc",
+  "event_date": "2026-12-02",
+  "generated": "2026-11-29 19:15 UTC",
+  "notes": []
  },
  "PLSE": {
   "company": "Pulse Biosciences Inc",

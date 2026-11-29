@@ -1,69 +1,15 @@
 {
   "schema_version": 1,
   "source": "earnings-agent",
-  "generated_at": "2026-11-28T18:56:01Z",
+  "generated_at": "2026-11-29T19:15:53Z",
   "window": {
-    "start": "2026-11-26",
-    "end": "2026-12-12"
+    "start": "2026-11-27",
+    "end": "2026-12-13"
   },
   "counts": {
-    "events": 60
+    "events": 59
   },
   "events": [
-    {
-      "ticker": "SHPH",
-      "event_date": "2026-11-26",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Shuttle Pharmaceuticals Holdings, Inc."
-    },
-    {
-      "ticker": "ADAPY",
-      "event_date": "2026-11-27",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Adaptimmune Therapeutics PLC"
-    },
-    {
-      "ticker": "AMPE",
-      "event_date": "2026-11-27",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Ampio Pharmaceuticals Inc"
-    },
-    {
-      "ticker": "CALA",
-      "event_date": "2026-11-27",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Calithera Biosciences Inc"
-    },
-    {
-      "ticker": "EFTR",
-      "event_date": "2026-11-27",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "eFFECTOR Therapeutics Inc"
-    },
-    {
-      "ticker": "EGRX",
-      "event_date": "2026-11-27",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Eagle Pharmaceuticals Inc"
-    },
     {
       "ticker": "NORD",
       "event_date": "2026-11-27",
@@ -83,40 +29,49 @@
       "company_name": "Scilex Holding Co"
     },
     {
-      "ticker": "SYRS",
-      "event_date": "2026-11-27",
+      "ticker": "ADAPY",
+      "event_date": "2026-11-30",
       "event_hour": "",
       "tier": 3,
       "date_confirmed": false,
       "call_datetime_utc": null,
-      "company_name": "Syros Pharmaceuticals Inc"
+      "company_name": "Adaptimmune Therapeutics PLC"
     },
     {
-      "ticker": "TRVN",
-      "event_date": "2026-11-27",
+      "ticker": "AMPE",
+      "event_date": "2026-11-30",
       "event_hour": "",
       "tier": 3,
       "date_confirmed": false,
       "call_datetime_utc": null,
-      "company_name": "Trevena Inc"
+      "company_name": "Ampio Pharmaceuticals Inc"
     },
     {
-      "ticker": "VAXX",
-      "event_date": "2026-11-27",
+      "ticker": "CALA",
+      "event_date": "2026-11-30",
       "event_hour": "",
       "tier": 3,
       "date_confirmed": false,
       "call_datetime_utc": null,
-      "company_name": "Vaxxinity Inc"
+      "company_name": "Calithera Biosciences Inc"
     },
     {
-      "ticker": "VCNX",
-      "event_date": "2026-11-27",
+      "ticker": "EFTR",
+      "event_date": "2026-11-30",
       "event_hour": "",
       "tier": 3,
       "date_confirmed": false,
       "call_datetime_utc": null,
-      "company_name": "Vaccinex Inc"
+      "company_name": "eFFECTOR Therapeutics Inc"
+    },
+    {
+      "ticker": "EGRX",
+      "event_date": "2026-11-30",
+      "event_hour": "",
+      "tier": 3,
+      "date_confirmed": false,
+      "call_datetime_utc": null,
+      "company_name": "Eagle Pharmaceuticals Inc"
     },
     {
       "ticker": "MENS",
@@ -126,6 +81,42 @@
       "date_confirmed": false,
       "call_datetime_utc": null,
       "company_name": "Jyong Biotech Ltd. Ordinary Shares"
+    },
+    {
+      "ticker": "SYRS",
+      "event_date": "2026-11-30",
+      "event_hour": "",
+      "tier": 3,
+      "date_confirmed": false,
+      "call_datetime_utc": null,
+      "company_name": "Syros Pharmaceuticals Inc"
+    },
+    {
+      "ticker": "TRVN",
+      "event_date": "2026-11-30",
+      "event_hour": "",
+      "tier": 3,
+      "date_confirmed": false,
+      "call_datetime_utc": null,
+      "company_name": "Trevena Inc"
+    },
+    {
+      "ticker": "VAXX",
+      "event_date": "2026-11-30",
+      "event_hour": "",
+      "tier": 3,
+      "date_confirmed": false,
+      "call_datetime_utc": null,
+      "company_name": "Vaxxinity Inc"
+    },
+    {
+      "ticker": "VCNX",
+      "event_date": "2026-11-30",
+      "event_hour": "",
+      "tier": 3,
+      "date_confirmed": false,
+      "call_datetime_utc": null,
+      "company_name": "Vaccinex Inc"
     },
     {
       "ticker": "ASAN",

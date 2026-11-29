@@ -1,13 +1,180 @@
 {
   "schema_version": 1,
   "source": "earnings-agent",
-  "generated_at": "2026-11-28T18:56:01Z",
+  "generated_at": "2026-11-29T19:15:47Z",
   "window": {
-    "start": "2026-11-28",
-    "end": "2026-12-01"
+    "start": "2026-11-29",
+    "end": "2026-12-02"
   },
   "counts": {
-    "previews": 0
+    "previews": 2
   },
-  "previews": []
+  "previews": [
+    {
+      "ticker": "CPRT",
+      "company_name": "Copart Inc.",
+      "tier": 1,
+      "event_date": "2026-12-01",
+      "event_hour": "bmo",
+      "call_datetime_utc": "2026-12-01T13:00:00+00:00",
+      "last_price": 33.20000076293945,
+      "day_change_pct": 0.09045099683553766,
+      "consensus": {
+        "eps": {
+          "mean": 0.4145,
+          "count": null,
+          "low": null,
+          "high": null
+        },
+        "revenue": {
+          "mean": 1208152260.0,
+          "count": null,
+          "low": null,
+          "high": null
+        }
+      },
+      "qtd": {
+        "since": "2026-09-30",
+        "ticker_pct": 21.700879498848355,
+        "spx_pct": -4.49890475576894,
+        "sector_etf": null,
+        "sector_etf_pct": null
+      },
+      "implied_move": {
+        "pct": 8.4,
+        "expiry": "2026-12-18",
+        "method": "ATM straddle",
+        "notes": [
+          "(includes 17 extra days of time value)"
+        ]
+      },
+      "post_earnings_moves": [
+        {
+          "event_date": "2026-09-10",
+          "move_pct": -2.60162353515625,
+          "window_label": "next-day close vs earnings-day close"
+        },
+        {
+          "event_date": "2026-05-21",
+          "move_pct": -1.7732575095750005,
+          "window_label": "next-day close vs earnings-day close"
+        },
+        {
+          "event_date": "2026-02-19",
+          "move_pct": -3.1075748638107537,
+          "window_label": "next-day close vs earnings-day close"
+        },
+        {
+          "event_date": "2025-11-20",
+          "move_pct": -0.7069744326939825,
+          "window_label": "next-day close vs earnings-day close"
+        }
+      ],
+      "beat_rates": {
+        "eps": {
+          "beats": 15,
+          "total": 20,
+          "source": "yfinance"
+        },
+        "revenue": {
+          "beats": 13,
+          "total": 20,
+          "source": "fmp"
+        }
+      },
+      "na_fields": [
+        {
+          "field": "qtd.sector_etf",
+          "reason": "no mapped ETF for sector 'Industrials'"
+        },
+        {
+          "field": "consensus.eps.range",
+          "reason": "estimate range not available on FMP Starter plan"
+        }
+      ]
+    },
+    {
+      "ticker": "FIVE",
+      "company_name": "Five Below Inc",
+      "tier": 1,
+      "event_date": "2026-12-02",
+      "event_hour": "amc",
+      "call_datetime_utc": null,
+      "last_price": 215.13999938964844,
+      "day_change_pct": -1.352651198027307,
+      "consensus": {
+        "eps": {
+          "mean": 1.1983,
+          "count": null,
+          "low": null,
+          "high": null
+        },
+        "revenue": {
+          "mean": 1262472768.0,
+          "count": null,
+          "low": null,
+          "high": null
+        }
+      },
+      "qtd": {
+        "since": "2026-09-30",
+        "ticker_pct": -2.017583361478387,
+        "spx_pct": -4.49890475576894,
+        "sector_etf": null,
+        "sector_etf_pct": null
+      },
+      "implied_move": {
+        "pct": 12.2,
+        "expiry": "2026-12-18",
+        "method": "ATM straddle",
+        "notes": [
+          "(includes 15 extra days of time value)"
+        ]
+      },
+      "post_earnings_moves": [
+        {
+          "event_date": "2026-09-02",
+          "move_pct": -1.2835260382118794,
+          "window_label": "next-day close vs earnings-day close"
+        },
+        {
+          "event_date": "2026-06-03",
+          "move_pct": -13.782583922484337,
+          "window_label": "next-day close vs earnings-day close"
+        },
+        {
+          "event_date": "2026-03-18",
+          "move_pct": 10.683859753294103,
+          "window_label": "next-day close vs earnings-day close"
+        },
+        {
+          "event_date": "2025-12-03",
+          "move_pct": 3.2301590374589026,
+          "window_label": "next-day close vs earnings-day close"
+        }
+      ],
+      "beat_rates": {
+        "eps": {
+          "beats": 16,
+          "total": 20,
+          "source": "yfinance"
+        },
+        "revenue": {
+          "beats": 13,
+          "total": 20,
+          "source": "fmp"
+        }
+      },
+      "na_fields": [
+        {
+          "field": "qtd.sector_etf",
+          "reason": "no mapped ETF for sector 'Consumer'"
+        },
+        {
+          "field": "consensus.eps.range",
+          "reason": "estimate range not available on FMP Starter plan"
+        }
+      ]
+    }
+  ]
 }
