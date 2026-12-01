@@ -377,7 +377,7 @@
  "COO": {
   "company": "The Cooper Companies, Inc.",
   "event_date": "2026-12-02",
-  "generated": "2026-11-29 19:15 UTC",
+  "generated": "2026-12-01 00:05 UTC",
   "notes": []
  },
  "COR": {
@@ -393,7 +393,7 @@
  "CPRT": {
   "company": "Copart Inc.",
   "event_date": "2026-12-01",
-  "generated": "2026-11-29 19:15 UTC",
+  "generated": "2026-12-01 00:05 UTC",
   "notes": []
  },
  "CRL": {
@@ -560,7 +560,7 @@
  "FIVE": {
   "company": "Five Below Inc",
   "event_date": "2026-12-02",
-  "generated": "2026-11-29 19:15 UTC",
+  "generated": "2026-12-01 00:05 UTC",
   "notes": []
  },
  "FLGT": {
@@ -1150,7 +1150,7 @@
  "PHR": {
   "company": "Phreesia Inc",
   "event_date": "2026-12-02",
-  "generated": "2026-11-29 19:15 UTC",
+  "generated": "2026-12-01 00:05 UTC",
   "notes": []
  },
  "PLSE": {
@@ -1515,6 +1515,12 @@
   "company": "Veracyte, Inc.",
   "event_date": "2026-11-04",
   "generated": "2026-11-04 00:12 UTC"
+ },
+ "VEEV": {
+  "company": "Veeva Systems Inc.",
+  "event_date": "2026-12-03",
+  "generated": "2026-12-01 00:05 UTC",
+  "notes": []
  },
  "VLTO": {
   "company": "Veralto Corp",

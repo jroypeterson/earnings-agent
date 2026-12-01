@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "source": "earnings-agent",
-  "generated_at": "2026-11-29T19:15:47Z",
+  "generated_at": "2026-12-01T00:05:32Z",
   "window": {
-    "start": "2026-11-29",
-    "end": "2026-12-02"
+    "start": "2026-12-01",
+    "end": "2026-12-04"
   },
   "counts": {
-    "previews": 2
+    "previews": 3
   },
   "previews": [
     {
@@ -17,8 +17,8 @@
       "event_date": "2026-12-01",
       "event_hour": "bmo",
       "call_datetime_utc": "2026-12-01T13:00:00+00:00",
-      "last_price": 33.20000076293945,
-      "day_change_pct": 0.09045099683553766,
+      "last_price": 31.950000762939453,
+      "day_change_pct": -3.7650601544423816,
       "consensus": {
         "eps": {
           "mean": 0.4145,
@@ -35,13 +35,13 @@
       },
       "qtd": {
         "since": "2026-09-30",
-        "ticker_pct": 21.700879498848355,
-        "spx_pct": -4.49890475576894,
+        "ticker_pct": 17.118768177231278,
+        "spx_pct": -3.8957321089433874,
         "sector_etf": null,
         "sector_etf_pct": null
       },
       "implied_move": {
-        "pct": 8.4,
+        "pct": 8.0,
         "expiry": "2026-12-18",
         "method": "ATM straddle",
         "notes": [
@@ -100,8 +100,8 @@
       "event_date": "2026-12-02",
       "event_hour": "amc",
       "call_datetime_utc": null,
-      "last_price": 215.13999938964844,
-      "day_change_pct": -1.352651198027307,
+      "last_price": 216.05499267578125,
+      "day_change_pct": 0.4253013334241172,
       "consensus": {
         "eps": {
           "mean": 1.1983,
@@ -118,13 +118,13 @@
       },
       "qtd": {
         "since": "2026-09-30",
-        "ticker_pct": -2.017583361478387,
-        "spx_pct": -4.49890475576894,
+        "ticker_pct": -1.60086283699358,
+        "spx_pct": -3.8957321089433874,
         "sector_etf": null,
         "sector_etf_pct": null
       },
       "implied_move": {
-        "pct": 12.2,
+        "pct": 12.0,
         "expiry": "2026-12-18",
         "method": "ATM straddle",
         "notes": [
@@ -170,6 +170,85 @@
           "field": "qtd.sector_etf",
           "reason": "no mapped ETF for sector 'Consumer'"
         },
+        {
+          "field": "consensus.eps.range",
+          "reason": "estimate range not available on FMP Starter plan"
+        }
+      ]
+    },
+    {
+      "ticker": "VEEV",
+      "company_name": "Veeva Systems Inc.",
+      "tier": 1,
+      "event_date": "2026-12-03",
+      "event_hour": "amc",
+      "call_datetime_utc": null,
+      "last_price": 264.8500061035156,
+      "day_change_pct": -2.48527240364912,
+      "consensus": {
+        "eps": {
+          "mean": 2.3897,
+          "count": null,
+          "low": null,
+          "high": null
+        },
+        "revenue": {
+          "mean": 953677223.0,
+          "count": null,
+          "low": null,
+          "high": null
+        }
+      },
+      "qtd": {
+        "since": "2026-09-30",
+        "ticker_pct": -7.216677254361035,
+        "spx_pct": -3.8957321089433874,
+        "sector_etf": "XLV",
+        "sector_etf_pct": 8.835058214337518
+      },
+      "implied_move": {
+        "pct": 10.8,
+        "expiry": "2026-12-18",
+        "method": "ATM straddle",
+        "notes": [
+          "(includes 14 extra days of time value)"
+        ]
+      },
+      "post_earnings_moves": [
+        {
+          "event_date": "2026-08-26",
+          "move_pct": 15.19741973139398,
+          "window_label": "next-day close vs earnings-day close"
+        },
+        {
+          "event_date": "2026-06-03",
+          "move_pct": -0.06714140351829834,
+          "window_label": "next-day close vs earnings-day close"
+        },
+        {
+          "event_date": "2026-03-04",
+          "move_pct": 4.0216479217307,
+          "window_label": "next-day close vs earnings-day close"
+        },
+        {
+          "event_date": "2025-11-20",
+          "move_pct": -9.774492584623383,
+          "window_label": "next-day close vs earnings-day close"
+        }
+      ],
+      "beat_rates": {
+        "eps": {
+          "beats": 20,
+          "total": 20,
+          "source": "yfinance"
+        },
+        "revenue": {
+          "beats": 19,
+          "total": 20,
+          "source": "fmp"
+        }
+      },
+      "na_fields": [
         {
           "field": "consensus.eps.range",
           "reason": "estimate range not available on FMP Starter plan"
