@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "source": "earnings-agent",
-  "generated_at": "2026-12-03T13:21:57Z",
+  "generated_at": "2026-12-03T20:15:07Z",
   "window": {
     "start": "2026-12-01",
     "end": "2026-12-17"
   },
   "counts": {
-    "events": 49
+    "events": 45
   },
   "events": [
     {
@@ -74,24 +74,6 @@
       "company_name": "The Cooper Companies, Inc."
     },
     {
-      "ticker": "CRM",
-      "event_date": "2026-12-02",
-      "event_hour": "amc",
-      "tier": 3,
-      "date_confirmed": true,
-      "call_datetime_utc": null,
-      "company_name": "Salesforce, Inc."
-    },
-    {
-      "ticker": "FIVE",
-      "event_date": "2026-12-02",
-      "event_hour": "amc",
-      "tier": 1,
-      "date_confirmed": true,
-      "call_datetime_utc": null,
-      "company_name": "Five Below Inc"
-    },
-    {
       "ticker": "LIPO",
       "event_date": "2026-12-02",
       "event_hour": "",
@@ -137,15 +119,6 @@
       "company_name": "OSR Holdings, Inc."
     },
     {
-      "ticker": "PHR",
-      "event_date": "2026-12-02",
-      "event_hour": "amc",
-      "tier": 2,
-      "date_confirmed": true,
-      "call_datetime_utc": "2026-12-02T22:00:00+00:00",
-      "company_name": "Phreesia Inc"
-    },
-    {
       "ticker": "PTPI",
       "event_date": "2026-12-02",
       "event_hour": "",
@@ -153,15 +126,6 @@
       "date_confirmed": false,
       "call_datetime_utc": null,
       "company_name": "Petros Pharmaceuticals Inc"
-    },
-    {
-      "ticker": "SNOW",
-      "event_date": "2026-12-02",
-      "event_hour": "amc",
-      "tier": 3,
-      "date_confirmed": true,
-      "call_datetime_utc": null,
-      "company_name": "Snowflake Inc."
     },
     {
       "ticker": "VRAX",

@@ -1,94 +1,13 @@
 {
   "schema_version": 1,
   "source": "earnings-agent",
-  "generated_at": "2026-12-03T13:21:57Z",
+  "generated_at": "2026-12-03T20:15:07Z",
   "window": {
     "start": "2026-12-03",
     "end": "2026-12-06"
   },
   "counts": {
-    "previews": 1
+    "previews": 0
   },
-  "previews": [
-    {
-      "ticker": "VEEV",
-      "company_name": "Veeva Systems Inc.",
-      "tier": 1,
-      "event_date": "2026-12-03",
-      "event_hour": "amc",
-      "call_datetime_utc": null,
-      "last_price": 272.20001220703125,
-      "day_change_pct": 2.4425204021920837,
-      "consensus": {
-        "eps": {
-          "mean": 2.3897,
-          "count": null,
-          "low": null,
-          "high": null
-        },
-        "revenue": {
-          "mean": 953677223.0,
-          "count": null,
-          "low": null,
-          "high": null
-        }
-      },
-      "qtd": {
-        "since": "2026-09-30",
-        "ticker_pct": -4.641793460632273,
-        "spx_pct": -3.116848193627335,
-        "sector_etf": "XLV",
-        "sector_etf_pct": 9.155681235358534
-      },
-      "implied_move": {
-        "pct": 10.8,
-        "expiry": "2026-12-18",
-        "method": "ATM straddle",
-        "notes": [
-          "stale quote",
-          "(includes 14 extra days of time value)"
-        ]
-      },
-      "post_earnings_moves": [
-        {
-          "event_date": "2026-08-26",
-          "move_pct": 15.19741973139398,
-          "window_label": "next-day close vs earnings-day close"
-        },
-        {
-          "event_date": "2026-06-03",
-          "move_pct": -0.06714140351829834,
-          "window_label": "next-day close vs earnings-day close"
-        },
-        {
-          "event_date": "2026-03-04",
-          "move_pct": 4.0216479217307,
-          "window_label": "next-day close vs earnings-day close"
-        },
-        {
-          "event_date": "2025-11-20",
-          "move_pct": -9.774492584623383,
-          "window_label": "next-day close vs earnings-day close"
-        }
-      ],
-      "beat_rates": {
-        "eps": {
-          "beats": 20,
-          "total": 20,
-          "source": "yfinance"
-        },
-        "revenue": {
-          "beats": 19,
-          "total": 20,
-          "source": "fmp"
-        }
-      },
-      "na_fields": [
-        {
-          "field": "consensus.eps.range",
-          "reason": "estimate range not available on FMP Starter plan"
-        }
-      ]
-    }
-  ]
+  "previews": []
 }
