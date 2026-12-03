@@ -1,105 +1,15 @@
 {
   "schema_version": 1,
   "source": "earnings-agent",
-  "generated_at": "2026-12-02T15:42:47Z",
+  "generated_at": "2026-12-03T13:21:57Z",
   "window": {
-    "start": "2026-11-30",
-    "end": "2026-12-16"
+    "start": "2026-12-01",
+    "end": "2026-12-17"
   },
   "counts": {
-    "events": 57
+    "events": 49
   },
   "events": [
-    {
-      "ticker": "ADAPY",
-      "event_date": "2026-11-30",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Adaptimmune Therapeutics PLC"
-    },
-    {
-      "ticker": "AMPE",
-      "event_date": "2026-11-30",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Ampio Pharmaceuticals Inc"
-    },
-    {
-      "ticker": "BTAI",
-      "event_date": "2026-11-30",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "BioXcel Therapeutics Inc"
-    },
-    {
-      "ticker": "CALA",
-      "event_date": "2026-11-30",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Calithera Biosciences Inc"
-    },
-    {
-      "ticker": "EFTR",
-      "event_date": "2026-11-30",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "eFFECTOR Therapeutics Inc"
-    },
-    {
-      "ticker": "EGRX",
-      "event_date": "2026-11-30",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Eagle Pharmaceuticals Inc"
-    },
-    {
-      "ticker": "SYRS",
-      "event_date": "2026-11-30",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Syros Pharmaceuticals Inc"
-    },
-    {
-      "ticker": "TRVN",
-      "event_date": "2026-11-30",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Trevena Inc"
-    },
-    {
-      "ticker": "VAXX",
-      "event_date": "2026-11-30",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Vaxxinity Inc"
-    },
-    {
-      "ticker": "VCNX",
-      "event_date": "2026-11-30",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Vaccinex Inc"
-    },
     {
       "ticker": "AVXL",
       "event_date": "2026-12-01",
@@ -216,15 +126,6 @@
       "date_confirmed": false,
       "call_datetime_utc": null,
       "company_name": "Ocean Biomedical Inc"
-    },
-    {
-      "ticker": "OKYO",
-      "event_date": "2026-12-02",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "OKYO Pharma Ltd"
     },
     {
       "ticker": "OSRH",
@@ -418,9 +319,9 @@
     {
       "ticker": "CHWY",
       "event_date": "2026-12-09",
-      "event_hour": "",
+      "event_hour": "bmo",
       "tier": 3,
-      "date_confirmed": false,
+      "date_confirmed": true,
       "call_datetime_utc": null,
       "company_name": "Chewy, Inc."
     },
@@ -522,6 +423,33 @@
       "date_confirmed": false,
       "call_datetime_utc": null,
       "company_name": "PharmaCyte Biotech, Inc."
+    },
+    {
+      "ticker": "CTOR",
+      "event_date": "2026-12-17",
+      "event_hour": "",
+      "tier": 3,
+      "date_confirmed": false,
+      "call_datetime_utc": null,
+      "company_name": "Citius Oncology, Inc."
+    },
+    {
+      "ticker": "MU",
+      "event_date": "2026-12-17",
+      "event_hour": "amc",
+      "tier": 3,
+      "date_confirmed": true,
+      "call_datetime_utc": null,
+      "company_name": "Micron Technology, Inc."
+    },
+    {
+      "ticker": "OTLK",
+      "event_date": "2026-12-17",
+      "event_hour": "amc",
+      "tier": 3,
+      "date_confirmed": true,
+      "call_datetime_utc": null,
+      "company_name": "Outlook Therapeutics Inc"
     }
   ]
 }
