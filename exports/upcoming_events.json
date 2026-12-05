@@ -1,87 +1,15 @@
 {
   "schema_version": 1,
   "source": "earnings-agent",
-  "generated_at": "2026-12-04T19:44:58Z",
+  "generated_at": "2026-12-05T01:57:47Z",
   "window": {
-    "start": "2026-12-02",
-    "end": "2026-12-18"
+    "start": "2026-12-03",
+    "end": "2026-12-19"
   },
   "counts": {
-    "events": 36
+    "events": 28
   },
   "events": [
-    {
-      "ticker": "CLGN",
-      "event_date": "2026-12-02",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "CollPlant Biotechnologies Ltd."
-    },
-    {
-      "ticker": "LIPO",
-      "event_date": "2026-12-02",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Lipella Pharmaceuticals Inc"
-    },
-    {
-      "ticker": "MENS",
-      "event_date": "2026-12-02",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Jyong Biotech Ltd. Ordinary Shares"
-    },
-    {
-      "ticker": "NRSN",
-      "event_date": "2026-12-02",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "NeuroSense Therapeutics Ltd."
-    },
-    {
-      "ticker": "OCEA",
-      "event_date": "2026-12-02",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Ocean Biomedical Inc"
-    },
-    {
-      "ticker": "OSRH",
-      "event_date": "2026-12-02",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "OSR Holdings, Inc."
-    },
-    {
-      "ticker": "PTPI",
-      "event_date": "2026-12-02",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Petros Pharmaceuticals Inc"
-    },
-    {
-      "ticker": "VRAX",
-      "event_date": "2026-12-02",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Virax Biolabs Group Limited"
-    },
     {
       "ticker": "DOMO",
       "event_date": "2026-12-03",
