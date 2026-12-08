@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "source": "earnings-agent",
-  "generated_at": "2026-12-08T06:31:05Z",
+  "generated_at": "2026-12-08T22:23:30Z",
   "window": {
     "start": "2026-12-06",
     "end": "2026-12-22"
   },
   "counts": {
-    "events": 27
+    "events": 24
   },
   "events": [
     {
@@ -38,13 +38,22 @@
       "company_name": "Braze Inc"
     },
     {
-      "ticker": "SAIL",
+      "ticker": "LULU",
       "event_date": "2026-12-08",
-      "event_hour": "bmo",
+      "event_hour": "amc",
       "tier": 3,
       "date_confirmed": true,
       "call_datetime_utc": null,
-      "company_name": "Sailpoint Inc"
+      "company_name": "Lululemon Athletica Inc."
+    },
+    {
+      "ticker": "VERU",
+      "event_date": "2026-12-08",
+      "event_hour": "amc",
+      "tier": 3,
+      "date_confirmed": true,
+      "call_datetime_utc": null,
+      "company_name": "Veru Inc"
     },
     {
       "ticker": "WOOF",
@@ -54,15 +63,6 @@
       "date_confirmed": true,
       "call_datetime_utc": null,
       "company_name": "Petco Health and Wellness Company, Inc."
-    },
-    {
-      "ticker": "YEXT",
-      "event_date": "2026-12-08",
-      "event_hour": "bmo",
-      "tier": 3,
-      "date_confirmed": true,
-      "call_datetime_utc": null,
-      "company_name": "Yext Inc"
     },
     {
       "ticker": "ADBE",
@@ -90,24 +90,6 @@
       "date_confirmed": true,
       "call_datetime_utc": null,
       "company_name": "Chewy, Inc."
-    },
-    {
-      "ticker": "LULU",
-      "event_date": "2026-12-09",
-      "event_hour": "amc",
-      "tier": 3,
-      "date_confirmed": true,
-      "call_datetime_utc": null,
-      "company_name": "Lululemon Athletica Inc."
-    },
-    {
-      "ticker": "NTRB",
-      "event_date": "2026-12-09",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Nutriband Inc."
     },
     {
       "ticker": "CIEN",
@@ -171,15 +153,6 @@
       "date_confirmed": false,
       "call_datetime_utc": null,
       "company_name": "Organigram Global Inc."
-    },
-    {
-      "ticker": "VERU",
-      "event_date": "2026-12-15",
-      "event_hour": "amc",
-      "tier": 3,
-      "date_confirmed": true,
-      "call_datetime_utc": null,
-      "company_name": "Veru Inc"
     },
     {
       "ticker": "PMCB",
