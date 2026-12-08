@@ -1,24 +1,15 @@
 {
   "schema_version": 1,
   "source": "earnings-agent",
-  "generated_at": "2026-12-06T19:17:23Z",
+  "generated_at": "2026-12-08T00:30:59Z",
   "window": {
-    "start": "2026-12-04",
-    "end": "2026-12-20"
+    "start": "2026-12-06",
+    "end": "2026-12-22"
   },
   "counts": {
-    "events": 25
+    "events": 27
   },
   "events": [
-    {
-      "ticker": "ENLV",
-      "event_date": "2026-12-04",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Enlivex Therapeutics Ltd."
-    },
     {
       "ticker": "ALZN",
       "event_date": "2026-12-07",
@@ -157,9 +148,9 @@
     {
       "ticker": "ORCL",
       "event_date": "2026-12-14",
-      "event_hour": "",
+      "event_hour": "amc",
       "tier": 3,
-      "date_confirmed": false,
+      "date_confirmed": true,
       "call_datetime_utc": null,
       "company_name": "Oracle Corp"
     },
@@ -234,6 +225,33 @@
       "date_confirmed": false,
       "call_datetime_utc": null,
       "company_name": "cbdMD, Inc."
+    },
+    {
+      "ticker": "CTXR",
+      "event_date": "2026-12-21",
+      "event_hour": "amc",
+      "tier": 3,
+      "date_confirmed": true,
+      "call_datetime_utc": null,
+      "company_name": "Citius Pharmaceuticals Inc"
+    },
+    {
+      "ticker": "DRUG",
+      "event_date": "2026-12-22",
+      "event_hour": "",
+      "tier": 3,
+      "date_confirmed": false,
+      "call_datetime_utc": null,
+      "company_name": "Bright Minds Biosciences Inc"
+    },
+    {
+      "ticker": "ENGN",
+      "event_date": "2026-12-22",
+      "event_hour": "",
+      "tier": 3,
+      "date_confirmed": false,
+      "call_datetime_utc": null,
+      "company_name": "enGene Holdings Inc"
     }
   ]
 }
