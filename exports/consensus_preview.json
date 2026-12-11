@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "source": "earnings-agent",
-  "generated_at": "2026-12-10T08:24:43Z",
+  "generated_at": "2026-12-11T04:23:35Z",
   "window": {
-    "start": "2026-12-10",
-    "end": "2026-12-13"
+    "start": "2026-12-11",
+    "end": "2026-12-14"
   },
   "counts": {
     "previews": 0
