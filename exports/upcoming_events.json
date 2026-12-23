@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "source": "earnings-agent",
-  "generated_at": "2026-12-22T23:56:20Z",
+  "generated_at": "2026-12-23T17:55:49Z",
   "window": {
-    "start": "2026-12-20",
-    "end": "2027-01-05"
+    "start": "2026-12-21",
+    "end": "2027-01-06"
   },
   "counts": {
-    "events": 12
+    "events": 13
   },
   "events": [
     {
@@ -83,15 +83,6 @@
       "company_name": "enGene Holdings Inc"
     },
     {
-      "ticker": "YCBD",
-      "event_date": "2026-12-22",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "cbdMD, Inc."
-    },
-    {
       "ticker": "MLEC",
       "event_date": "2026-12-23",
       "event_hour": "bmo",
@@ -99,6 +90,15 @@
       "date_confirmed": true,
       "call_datetime_utc": null,
       "company_name": "Moolec Science S.A."
+    },
+    {
+      "ticker": "YCBD",
+      "event_date": "2026-12-23",
+      "event_hour": "",
+      "tier": 3,
+      "date_confirmed": false,
+      "call_datetime_utc": null,
+      "company_name": "cbdMD, Inc."
     },
     {
       "ticker": "CVM",
@@ -117,6 +117,15 @@
       "date_confirmed": false,
       "call_datetime_utc": null,
       "company_name": "Conexeu Sciences Inc."
+    },
+    {
+      "ticker": "TLRY",
+      "event_date": "2027-01-06",
+      "event_hour": "",
+      "tier": 3,
+      "date_confirmed": false,
+      "call_datetime_utc": null,
+      "company_name": "Tilray Brands Inc"
     }
   ]
 }
