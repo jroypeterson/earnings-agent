@@ -1,42 +1,15 @@
 {
   "schema_version": 1,
   "source": "earnings-agent",
-  "generated_at": "2026-12-23T23:48:15Z",
+  "generated_at": "2026-12-24T17:44:25Z",
   "window": {
-    "start": "2026-12-21",
-    "end": "2027-01-06"
+    "start": "2026-12-22",
+    "end": "2027-01-07"
   },
   "counts": {
-    "events": 12
+    "events": 9
   },
   "events": [
-    {
-      "ticker": "AVXL",
-      "event_date": "2026-12-21",
-      "event_hour": "amc",
-      "tier": 3,
-      "date_confirmed": true,
-      "call_datetime_utc": null,
-      "company_name": "Anavex Life Sciences Corp"
-    },
-    {
-      "ticker": "BRTX",
-      "event_date": "2026-12-21",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "BioRestorative Therapies, Inc."
-    },
-    {
-      "ticker": "PAVS",
-      "event_date": "2026-12-21",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Paranovus Entertainment Technology Ltd."
-    },
     {
       "ticker": "BTAI",
       "event_date": "2026-12-22",
@@ -45,15 +18,6 @@
       "date_confirmed": false,
       "call_datetime_utc": null,
       "company_name": "BioXcel Therapeutics Inc"
-    },
-    {
-      "ticker": "DRUG",
-      "event_date": "2026-12-22",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Bright Minds Biosciences Inc"
     },
     {
       "ticker": "ENGN",
@@ -65,15 +29,6 @@
       "company_name": "enGene Holdings Inc"
     },
     {
-      "ticker": "CTXR",
-      "event_date": "2026-12-23",
-      "event_hour": "amc",
-      "tier": 3,
-      "date_confirmed": true,
-      "call_datetime_utc": null,
-      "company_name": "Citius Pharmaceuticals Inc"
-    },
-    {
       "ticker": "MLEC",
       "event_date": "2026-12-23",
       "event_hour": "bmo",
@@ -83,8 +38,17 @@
       "company_name": "Moolec Science S.A."
     },
     {
+      "ticker": "DRUG",
+      "event_date": "2026-12-24",
+      "event_hour": "",
+      "tier": 3,
+      "date_confirmed": false,
+      "call_datetime_utc": null,
+      "company_name": "Bright Minds Biosciences Inc"
+    },
+    {
       "ticker": "YCBD",
-      "event_date": "2026-12-23",
+      "event_date": "2026-12-24",
       "event_hour": "",
       "tier": 3,
       "date_confirmed": false,
@@ -117,6 +81,15 @@
       "date_confirmed": false,
       "call_datetime_utc": null,
       "company_name": "Tilray Brands Inc"
+    },
+    {
+      "ticker": "MENS",
+      "event_date": "2027-01-07",
+      "event_hour": "",
+      "tier": 3,
+      "date_confirmed": false,
+      "call_datetime_utc": null,
+      "company_name": "Jyong Biotech Ltd. Ordinary Shares"
     }
   ]
 }
