@@ -1,25 +1,25 @@
 {
  "names": {
   "CSL": {
-   "checked": "2026-12-25T23:29:36+00:00",
+   "checked": "2026-12-26T16:50:37+00:00",
    "company": "CSL Ltd",
    "home_symbol": "CSL.AX",
    "next_date": "2027-02-09"
   },
   "MED": {
-   "checked": "2026-12-25T23:29:36+00:00",
+   "checked": "2026-12-26T16:50:37+00:00",
    "company": "Medartis Holding AG",
    "home_symbol": "MED.SW",
    "next_date": "2027-03-02"
   },
   "MOVE": {
-   "checked": "2026-12-25T23:29:36+00:00",
+   "checked": "2026-12-26T16:50:37+00:00",
    "company": "Medacta Group SA",
    "home_symbol": "MOVE.SW",
    "next_date": "2027-03-01"
   },
   "UCB": {
-   "checked": "2026-12-25T23:29:36+00:00",
+   "checked": "2026-12-26T16:50:37+00:00",
    "company": "UCB SA",
    "home_symbol": "UCB.BR",
    "next_date": "2027-02-25"
