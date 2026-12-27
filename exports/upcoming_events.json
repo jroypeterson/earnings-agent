@@ -1,24 +1,15 @@
 {
   "schema_version": 1,
   "source": "earnings-agent",
-  "generated_at": "2026-12-26T16:52:24Z",
+  "generated_at": "2026-12-27T17:23:41Z",
   "window": {
-    "start": "2026-12-24",
-    "end": "2027-01-09"
+    "start": "2026-12-25",
+    "end": "2027-01-10"
   },
   "counts": {
-    "events": 7
+    "events": 6
   },
   "events": [
-    {
-      "ticker": "SHPH",
-      "event_date": "2026-12-24",
-      "event_hour": "",
-      "tier": 3,
-      "date_confirmed": false,
-      "call_datetime_utc": null,
-      "company_name": "Shuttle Pharmaceuticals Holdings, Inc."
-    },
     {
       "ticker": "CVM",
       "event_date": "2026-12-28",
