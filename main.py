@@ -209,6 +209,7 @@ from edgar_client import (
     get_request_stats as edgar_get_request_stats,
 )
 import daily_summary
+import classification_tags
 
 logger = logging.getLogger("earnings_agent")
 
@@ -1880,7 +1881,11 @@ def run(
             })
 
         if ticktick_events:
-            tt_stats = sync_ticktick_tasks(conn, ticktick_events, dry_run=dry_run)
+            # Classification / review-type tags from birth (board #800).
+            # `load()` never raises; an absent export adds nothing.
+            tt_stats = sync_ticktick_tasks(
+                conn, ticktick_events, dry_run=dry_run,
+                classification=classification_tags.load())
         else:
             logger.info("No Tier 1/2 future events for TickTick")
     else:
@@ -3073,6 +3078,10 @@ def run_reconcile_ticktick(dry_run: bool = False):
             conn, date.today(), sector_by_ticker=sector_by_ticker,
             position_by_ticker=position_by_ticker,
             subsector_by_ticker=subsector_by_ticker, dry_run=dry_run,
+            # Board #800. `load()` never raises: a missing, unreadable or
+            # wrong-version export is a status the reconcile reports, and the
+            # classification / review tags are then left exactly as they are.
+            classification=classification_tags.load(),
         )
     finally:
         conn.close()

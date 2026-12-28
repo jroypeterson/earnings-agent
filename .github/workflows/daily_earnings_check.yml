@@ -216,6 +216,9 @@ jobs:
           GOOGLE_CREDENTIALS_PATH: credentials.json
           COVERAGE_MANAGER_PATH: ${{ github.workspace }}/coverage-manager
           TICKTICK_ACCESS_TOKEN: ${{ secrets.TICKTICK_ACCESS_TOKEN }}
+          # Board #800: classification + review-type tags on new tasks. OFF
+          # until the repo variable is set to exactly 1 (held for JP).
+          EARNINGS_CLASS_TAGS: ${{ vars.EARNINGS_CLASS_TAGS }}
           SLACK_WEBHOOK_EARNINGS: ${{ secrets.SLACK_WEBHOOK_EARNINGS }}
           SLACK_WEBHOOK_STATUS: ${{ secrets.SLACK_WEBHOOK_STATUS }}
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
@@ -498,6 +501,13 @@ jobs:
         env:
           TICKTICK_ACCESS_TOKEN: ${{ secrets.TICKTICK_ACCESS_TOKEN }}
           COVERAGE_MANAGER_PATH: ${{ github.workspace }}/coverage-manager
+          # Board #800: the classification + review-type tags are written only
+          # when this repo variable is exactly 1 AND Coverage Manager's
+          # exports/earnings_classification.json is in the checkout. Unset, the
+          # reconcile logs what it WOULD change and writes none of it.
+          # On:  gh variable set EARNINGS_CLASS_TAGS --body 1
+          # Off: gh variable delete EARNINGS_CLASS_TAGS
+          EARNINGS_CLASS_TAGS: ${{ vars.EARNINGS_CLASS_TAGS }}
         run: python main.py --reconcile-ticktick
 
       # Pre-earnings Consensus Metrics Preview (StreetAccount §9A) for upcoming

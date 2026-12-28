@@ -21,6 +21,7 @@ import requests
 
 from config import TIMEZONE, TIMING_LABELS, UNSEEN_STALE_RUNS
 from storage import date_to_quarter, get_last_sync_completed, OPEN_EVENT_SQL
+import classification_tags
 
 logger = logging.getLogger("earnings_agent")
 
@@ -1009,6 +1010,26 @@ def _merge_tags(existing: list[str] | None, *adds: str | None) -> list[str] | No
     return existing + new
 
 
+def _tags_after(existing: list[str] | None, ensure: list[str] | None,
+                facet_tags: tuple[str, str] | None) -> list[str] | None:
+    """The tag list a task should carry, or None when it is already right.
+
+    Two different operations, in this order:
+      1. `facet_tags` — the (classification, review-type) pair from
+         `classification_tags`. A MANAGED facet: a stale tag of either kind is
+         removed and the right one added, so exactly one of each is present.
+         `None` means unknown and touches nothing.
+      2. `ensure` — sector / Position / `Reported`. Added if missing, never
+         removed.
+    Everything else on the task (JP's own tags) passes through untouched. Used
+    for BOTH the reconcile's change detection and the write itself, so the two
+    cannot disagree about whether a task is converged.
+    """
+    step = classification_tags.converge(existing, facet_tags)
+    merged = _merge_tags(step if step is not None else existing, *(ensure or []))
+    return merged if merged is not None else step
+
+
 def update_task_content(
     token: str,
     list_id: str,
@@ -1021,9 +1042,14 @@ def update_task_content(
     ensure_subtasks: bool = False,
     clear_date: bool = False,
     ensure_tags: list[str] | None = None,
+    facet_tags: tuple[str, str] | None = None,
 ) -> bool:
     """
     Update a task's title / content / date in place. Returns success.
+
+    `facet_tags` is the (classification tag, review-type tag) pair for a task
+    whose classification is KNOWN; it replaces any other tag of those two kinds.
+    Leave it None for unknown — the task's existing pair is then untouched.
 
     Reads the task via the project `/data` endpoint (the single-task GET is
     dead — see `_find_task_in_project`), mutates ONLY the provided fields, and
@@ -1072,13 +1098,13 @@ def update_task_content(
         task["dueDate"] = None
     if new_tags is not None:
         task["tags"] = new_tags
-    if ensure_tags:
+    if ensure_tags or facet_tags:
         # Merge against the JUST-READ task rather than a list the caller
         # computed from an earlier read. `new_tags` replaces wholesale, which
         # silently drops any tag the user added in the interim — and the
         # reconcile's read-then-write gap is wide enough to matter now that
         # three tags (sector, position, reported) converge on the same task.
-        merged = _merge_tags(task.get("tags"), *ensure_tags)
+        merged = _tags_after(task.get("tags"), ensure_tags, facet_tags)
         if merged is not None:
             task["tags"] = merged
     if ensure_subtasks:
@@ -1143,6 +1169,7 @@ def mark_task_reported(
     move_label: str | None = None,
     list_id: str | None = None,
     tags: list[str] | None = None,
+    facet_tags: tuple[str, str] | None = None,
 ) -> bool:
     """
     Mark a TickTick task as reported: attach the `Reported` TAG, embed actuals
@@ -1201,6 +1228,9 @@ def mark_task_reported(
         # Caller's tags lead so sector/Position keep their natural order;
         # REPORTED_TAG trails and is deduped if the caller already included it.
         ensure_tags=[*(tags or []), REPORTED_TAG],
+        # None from every caller but the reconcile, so the results path never
+        # touches the classification / review pair.
+        facet_tags=facet_tags,
     )
 
 
@@ -1213,6 +1243,7 @@ def sync_ticktick_tasks(
     conn,
     events: list[dict],
     dry_run: bool = False,
+    classification: "classification_tags.Classification | None" = None,
 ) -> dict:
     """
     Create TickTick tasks for Tier 1+2 earnings events that don't already
@@ -1396,6 +1427,13 @@ def sync_ticktick_tasks(
             tags = [t for t in (sector_tag(event.get("sector")),
                                 subsector_tag(event.get("subsector")),
                                 position_tag(event.get("position"))) if t]
+            # Classification + review type from birth too (board #800), under
+            # the same two gates as the reconcile: a usable export AND the
+            # switch. Unknown adds nothing; the reconcile sets the pair later.
+            if classification is not None and classification_tags.writes_enabled():
+                facets = classification.facets(ticker)
+                if facets:
+                    tags = _tags_after(tags, None, facets) or tags
             try:
                 task_id = create_task(
                     token, list_id, title, content,
@@ -1447,9 +1485,19 @@ def reconcile_ticktick_tasks(
     lookahead_days: int = 45,
     max_db_staleness_days: int = 4,
     dry_run: bool = False,
+    classification: "classification_tags.Classification | None" = None,
+    apply_class_tags: bool | None = None,
 ) -> dict:
     """
     Idempotent desired-state pass over Tier 1/2 TickTick tasks.
+
+    `classification` (board #800) is Coverage Manager's earnings-classification
+    export as loaded by `classification_tags.load()`. When it is usable AND
+    `apply_class_tags` is on (default: the `EARNINGS_CLASS_TAGS=1` switch), each
+    task carries exactly one classification tag and one review-type tag, and a
+    changed classification replaces the old pair. A ticker the export cannot
+    classify keeps whatever pair it has. With the switch off the pass still
+    counts what it would change (`class_tags_held`) and writes none of it.
 
     `sync_ticktick_tasks` only CREATES tasks (and only for `event_date >= today`)
     and never edits an existing one. So two things drift and never self-correct:
@@ -1502,7 +1550,21 @@ def reconcile_ticktick_tasks(
         "skipped_ambiguous": 0,
         "no_task": 0,
         "errors": 0,
+        # Classification / review-type pair (board #800). `set` = changed (or
+        # would be, in a dry run); `held` = would change but the switch is off;
+        # `ok` = already right; `unclassified` = the export could not say.
+        "class_tags_set": 0,
+        "class_tags_held": 0,
+        "class_tags_ok": 0,
+        "class_tags_unclassified": 0,
     }
+    if apply_class_tags is None:
+        apply_class_tags = classification_tags.writes_enabled()
+    # Which tags tasks gain / lose, and which tickers could not be classified
+    # and why. A count is not a finding: the summary names them.
+    class_gain: dict[str, int] = {}
+    class_drop: dict[str, int] = {}
+    class_unknown: dict[str, list[str]] = {}
     sector_by_ticker = sector_by_ticker or {}
     position_by_ticker = position_by_ticker or {}
     subsector_by_ticker = subsector_by_ticker or {}
@@ -1888,7 +1950,48 @@ def reconcile_ticktick_tasks(
                 REPORTED_TAG if reported else None,
             ) if t
         ]
-        merged_tags = _merge_tags(task.get("tags"), *want_tags)
+        # The classification / review-type pair (board #800). `facets` is None
+        # for unknown, which leaves the task's own pair alone. `facet_step` is
+        # the tag list after convergence, or None when the pair is already
+        # right. `live_facets` is what the writes below actually send: nothing
+        # unless the switch is on, so a held run changes no tag of these kinds.
+        facets = facet_step = live_facets = None
+        facet_why = ""
+        if classification is not None:
+            facets, facet_why = classification.explain(ticker)
+            facet_step = classification_tags.converge(task.get("tags"), facets)
+            if facet_step is not None and apply_class_tags:
+                live_facets = facets
+        merged_tags = _tags_after(task.get("tags"), want_tags, live_facets)
+
+        def _count_class_tags():
+            """Tally this task's pair. Called once, on the branches that write
+            tags (not for a stale confirmed row, which gets sub-items only)."""
+            if classification is None:
+                return
+            if facets is None:
+                stats["class_tags_unclassified"] += 1
+                class_unknown.setdefault(facet_why, []).append(ticker)
+                return
+            if facet_step is None:
+                stats["class_tags_ok"] += 1
+                return
+            have = {(t or "").strip().lower() for t in (task.get("tags") or [])}
+            after = {t.lower() for t in facet_step}
+            for t in facets:
+                if t.lower() not in have:
+                    class_gain[t] = class_gain.get(t, 0) + 1
+            for t in sorted(have - after):
+                class_drop[t] = class_drop.get(t, 0) + 1
+            if apply_class_tags:
+                stats["class_tags_set"] += 1
+                logger.info(f"  {prefix}set class/review tags {list(facets)!r}: "
+                            f"{ticker} (list='{pname}')")
+            else:
+                stats["class_tags_held"] += 1
+                logger.info(f"  HELD (switch off) would set class/review tags "
+                            f"{list(facets)!r}: {ticker} (list='{pname}')")
+
         # Standard review sub-items to ensure (appended in the same write).
         items_missing = _merge_subtasks(task.get("items")) is not None
 
@@ -1900,6 +2003,7 @@ def reconcile_ticktick_tasks(
         # unconfirmed row never carries a date, and stripping a date pushes
         # nothing untrusted (a date is only ever REMOVED here).
         if not (reported or date_confirmed or date_locked):
+            _count_class_tags()
             expected_title = build_task_title(
                 ticker, event_date, event_hour, confirmed=False
             )
@@ -1928,6 +2032,7 @@ def reconcile_ticktick_tasks(
                             token, pid, task_id,
                             new_title=expected_title if title_stale else None,
                             ensure_tags=want_tags,
+                            facet_tags=live_facets,
                             ensure_subtasks=True,
                             clear_date=True,
                         )
@@ -1994,6 +2099,7 @@ def reconcile_ticktick_tasks(
         # confirmation transition must set the date that was withheld while
         # unconfirmed.
         date_stale = _task_date_stale(task, event_date)
+        _count_class_tags()
         try:
             if reported and not task_is_reported(task):
                 # Transition to reported in ONE write: title + date + actuals
@@ -2012,7 +2118,7 @@ def reconcile_ticktick_tasks(
                         tier=tier, company_name=company_name,
                         eps_estimate=eps_est, eps_actual=eps_act,
                         revenue_estimate=rev_est, revenue_actual=rev_act,
-                        list_id=pid, tags=want_tags,
+                        list_id=pid, tags=want_tags, facet_tags=live_facets,
                     )
                     if not ok:
                         stats["errors"] += 1
@@ -2073,6 +2179,7 @@ def reconcile_ticktick_tasks(
                             new_title=new_title,
                             new_date=event_date if date_stale else None,
                             ensure_tags=want_tags,
+                            facet_tags=live_facets,
                             ensure_subtasks=True,
                         )
                         if not ok:
@@ -2124,4 +2231,50 @@ def reconcile_ticktick_tasks(
             f"{', '.join(upcoming)}" if upcoming else "",
         )
     stats["no_task_open"] = len(no_task_open)
+    _log_class_tag_summary(stats, classification, apply_class_tags, dry_run,
+                           class_gain, class_drop, class_unknown)
     return stats
+
+
+def _log_class_tag_summary(stats, classification, apply_class_tags, dry_run,
+                           class_gain, class_drop, class_unknown) -> None:
+    """One summary of the classification / review-type pair for this pass.
+
+    Never an error and never a red run: the worst case here is that two tags
+    stay as they are. An ABSENT export is the expected state until Coverage
+    Manager's export reaches its remote, so it is INFO. A ticker missing from a
+    usable export is a gap in that export, so it is a WARNING that names them.
+    """
+    stats["class_tags"] = {
+        "export": classification.status if classification is not None else "not_loaded",
+        "applied": bool(apply_class_tags),
+        "gain": dict(class_gain), "drop": dict(class_drop),
+        "unclassified": {k: list(v) for k, v in class_unknown.items()},
+    }
+    if classification is None:
+        return
+    n_unknown = stats["class_tags_unclassified"]
+    if not classification.usable:
+        logger.info(
+            "TickTick class/review tags: left as they are on %d task(s) — %s",
+            n_unknown, classification.reason or classification.status)
+        return
+    logger.info(
+        "TickTick class/review tags%s: set=%d held=%d already_right=%d "
+        "unclassified=%d (export generated %s)",
+        " [dry-run]" if dry_run else "", stats["class_tags_set"],
+        stats["class_tags_held"], stats["class_tags_ok"], n_unknown,
+        classification.generated_at or "unknown")
+    if class_gain or class_drop:
+        logger.info("  class/review tags %s — gain: %s; drop: %s",
+                    "changed" if apply_class_tags else "HELD, would change",
+                    ", ".join(f"{t}={n}" for t, n in sorted(class_gain.items())) or "none",
+                    ", ".join(f"{t}={n}" for t, n in sorted(class_drop.items())) or "none")
+    if stats["class_tags_held"]:
+        logger.info(
+            "  %d task(s) HELD: set %s=1 to write the class/review tags.",
+            stats["class_tags_held"], classification_tags.ENABLE_ENV)
+    for why, tickers in sorted(class_unknown.items()):
+        logger.warning(
+            "TickTick class/review tags: %d name(s) not classified, their tags "
+            "left as they are — %s: %s", len(tickers), why, ", ".join(sorted(tickers)))
