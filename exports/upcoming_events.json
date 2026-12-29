@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "source": "earnings-agent",
-  "generated_at": "2026-12-29T02:34:45Z",
+  "generated_at": "2026-12-29T18:49:34Z",
   "window": {
     "start": "2026-12-27",
     "end": "2027-01-12"
   },
   "counts": {
-    "events": 10
+    "events": 11
   },
   "events": [
     {
@@ -20,8 +20,17 @@
       "company_name": "CEL-SCI Corp"
     },
     {
+      "ticker": "DRUG",
+      "event_date": "2026-12-29",
+      "event_hour": "",
+      "tier": 3,
+      "date_confirmed": false,
+      "call_datetime_utc": null,
+      "company_name": "Bright Minds Biosciences Inc"
+    },
+    {
       "ticker": "YCBD",
-      "event_date": "2026-12-28",
+      "event_date": "2026-12-29",
       "event_hour": "",
       "tier": 3,
       "date_confirmed": false,
