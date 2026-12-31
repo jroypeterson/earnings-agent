@@ -1,24 +1,15 @@
 {
   "schema_version": 1,
   "source": "earnings-agent",
-  "generated_at": "2026-12-30T18:27:28Z",
+  "generated_at": "2026-12-31T00:33:42Z",
   "window": {
-    "start": "2026-12-28",
-    "end": "2027-01-13"
+    "start": "2026-12-29",
+    "end": "2027-01-14"
   },
   "counts": {
-    "events": 10
+    "events": 11
   },
   "events": [
-    {
-      "ticker": "CVM",
-      "event_date": "2026-12-28",
-      "event_hour": "amc",
-      "tier": 3,
-      "date_confirmed": true,
-      "call_datetime_utc": null,
-      "company_name": "CEL-SCI Corp"
-    },
     {
       "ticker": "CNXU",
       "event_date": "2026-12-30",
@@ -99,6 +90,24 @@
       "date_confirmed": true,
       "call_datetime_utc": null,
       "company_name": "TG Therapeutics Inc common stock"
+    },
+    {
+      "ticker": "JPM",
+      "event_date": "2027-01-14",
+      "event_hour": "amc",
+      "tier": 3,
+      "date_confirmed": true,
+      "call_datetime_utc": null,
+      "company_name": "JPMorgan Chase & Co"
+    },
+    {
+      "ticker": "TSM",
+      "event_date": "2027-01-14",
+      "event_hour": "",
+      "tier": 3,
+      "date_confirmed": false,
+      "call_datetime_utc": null,
+      "company_name": "Taiwan Semiconductor Manufacturing Company Limited"
     }
   ]
 }
