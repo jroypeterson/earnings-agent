@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "source": "earnings-agent",
-  "generated_at": "2026-12-31T18:42:43Z",
+  "generated_at": "2027-01-01T00:52:26Z",
   "window": {
-    "start": "2026-12-29",
-    "end": "2027-01-14"
+    "start": "2026-12-30",
+    "end": "2027-01-15"
   },
   "counts": {
-    "events": 11
+    "events": 12
   },
   "events": [
     {
@@ -108,6 +108,15 @@
       "date_confirmed": false,
       "call_datetime_utc": null,
       "company_name": "Taiwan Semiconductor Manufacturing Company Limited"
+    },
+    {
+      "ticker": "PAVS",
+      "event_date": "2027-01-15",
+      "event_hour": "",
+      "tier": 3,
+      "date_confirmed": false,
+      "call_datetime_utc": null,
+      "company_name": "Paranovus Entertainment Technology Ltd."
     }
   ]
 }
