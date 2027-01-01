@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "source": "earnings-agent",
-  "generated_at": "2027-01-01T00:52:26Z",
+  "generated_at": "2027-01-01T18:53:11Z",
   "window": {
     "start": "2026-12-30",
     "end": "2027-01-15"
   },
   "counts": {
-    "events": 12
+    "events": 13
   },
   "events": [
     {
@@ -18,6 +18,15 @@
       "date_confirmed": false,
       "call_datetime_utc": null,
       "company_name": "Conexeu Sciences Inc."
+    },
+    {
+      "ticker": "SHPH",
+      "event_date": "2026-12-31",
+      "event_hour": "",
+      "tier": 3,
+      "date_confirmed": false,
+      "call_datetime_utc": null,
+      "company_name": "Shuttle Pharmaceuticals Holdings, Inc."
     },
     {
       "ticker": "YCBD",
