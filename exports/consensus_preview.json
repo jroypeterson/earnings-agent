@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": "earnings-agent",
-  "generated_at": "2027-01-02T00:51:26Z",
+  "generated_at": "2027-01-02T17:25:59Z",
   "window": {
     "start": "2027-01-02",
     "end": "2027-01-05"
